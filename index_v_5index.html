@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>わくわくペーパードライバースクール｜“運転が楽しくなる”出張マンツーマン教習</title>
+  <style>
+    :root{ --brand:#38bdf8; --brand-2:#7dd3fc; --ink:#0f172a; --muted:#64748b; --bg:#ffffff; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Noto Sans JP,"Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif;color:var(--ink);background:var(--bg)}
+    a{color:#0369a1;text-decoration:none}
+    header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e2e8f0;z-index:20}
+    .wrap{max-width:980px;margin:0 auto;padding:18px}
+    .logo{font-weight:800;letter-spacing:.02em}
+    .logo-badge{display:inline-block;width:10px;height:10px;border-radius:999px;background:var(--brand);margin-right:8px}
+    h1{font-size:clamp(24px,4vw,34px);margin:10px 0 8px}
+    h2{font-size:clamp(18px,3vw,22px);margin:0 0 10px}
+    .lead{color:var(--muted)}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid #bae6fd;background:#ecfeff;color:#0369a1;cursor:pointer}
+    .btn-primary{background:var(--brand);border-color:var(--brand-2);color:#083344}
+    .btn-ghost{background:#fff}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#ecfeff;border:1px solid #bae6fd;color:#0369a1;font-size:12px}
+    .card{border:1px solid #e2e8f0;border-radius:14px;padding:14px;background:#ffffff}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media (max-width:760px){.grid-2{grid-template-columns:1fr}}
+    /* hero */
+    .hero{background:linear-gradient(180deg,#f0faff, #ffffff)}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}
+    @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+    /* pricing */
+    .pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media (max-width:760px){.pricing{grid-template-columns:1fr}}
+    .price{position:relative;cursor:pointer;transition:transform .05s ease}
+    .price:active{transform:translateY(1px)}
+    .price .amount{font-size:24px;font-weight:800;color:#0369a1}
+    .to-reserve{position:absolute;right:12px;bottom:10px;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px}
+    .to-reserve svg{opacity:.45}
+    .to-reserve:hover svg{opacity:.85}
+    /* colorways for each plan (soft blue gradients; progressively deeper) */
+    .p1{background:linear-gradient(180deg,#f7fdff,#ffffff);border-color:#dff3ff}
+    .p2{background:linear-gradient(180deg,#eef8ff,#ffffff);border-color:#d4ecff}
+    .p3{background:linear-gradient(180deg,#e6f3ff,#ffffff);border-color:#c9e6ff}
+    .p4{background:linear-gradient(180deg,#ddeeff,#ffffff);border-color:#bfe0ff}
+    .p5{background:linear-gradient(180deg,#d4e9ff,#ffffff);border-color:#b5daff}
+    .tiny{font-size:12px;color:#64748b}
+    /* reasons */
+    .reasons{display:grid;gap:14px}
+    .reason{display:flex;gap:12px;align-items:flex-start;padding:14px;border-left:5px solid var(--brand);background:#f8fdff;border-radius:12px}
+    /* calendar */
+    dialog{width:min(96vw,520px)}
+    label{display:block;margin:8px 0}
+    input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #e2e8f0;font:inherit}
+    .notice{border:1px dashed #bae6fd;background:#f0faff;border-radius:12px;padding:10px}
+    footer{color:#64748b;text-align:center;padding:22px 0;border-top:1px solid #e2e8f0;margin-top:20px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div class="logo"><span class="logo-badge" aria-hidden></span>わくわくペーパードライバースクール</div>
+      <nav class="tiny" style="display:flex;gap:14px"><a href="#price">料金</a><a href="#reserve">予約</a><a href="#area">出張エリア</a><a href="#voices">お客様の声</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>わくわくペーパードライバースクール<br><span style="font-size:clamp(16px,3vw,22px);color:var(--muted)">“運転が楽しくなる”をテーマにした <span style="color:var(--brand)">出張マンツーマン教習</span></span></h1>
+        <p class="lead">ご自宅まで<strong>無料出張</strong>。<strong>自家用車</strong>でも<strong>レンタカー</strong>でもOK。生活圏のルートで練習できるから、受講後すぐに役立ちます。連絡先：<a href="tel:08025545983">080-2554-5983</a></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#reserve">空き状況を見て予約</a>
+          <a class="btn" href="#price">料金プランを見る</a>
+        </div>
+      </div>
+      <div>
+        <!-- 教習中のイメージ（SVG） -->
+        <svg viewBox="0 0 900 520" role="img" aria-label="教習車の助手席でインストラクターが指導しながら、受講者が運転しているイラスト" style="width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(2,132,199,.12)">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e6f6ff"/>
+              <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+            <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8fd0ff"/>
+              <stop offset="100%" stop-color="#5dbbff"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="900" height="520" fill="url(#sky)"/>
+          <rect x="0" y="380" width="900" height="140" fill="#eaf6ff"/>
+          <g opacity="0.9">
+            <g>
+              <polygon points="120,380 140,330 160,380" fill="#ffedd5" stroke="#fca77b"/>
+              <rect x="120" y="380" width="40" height="8" fill="#fca77b"/>
+            </g>
+            <g transform="translate(220,0)">
+              <polygon points="120,380 140,330 160,380" fill="#ffedd5" stroke="#fca77b"/>
+              <rect x="120" y="380" width="40" height="8" fill="#fca77b"/>
+            </g>
+            <g transform="translate(440,0)">
+              <polygon points="120,380 140,330 160,380" fill="#ffedd5" stroke="#fca77b"/>
+              <rect x="120" y="380" width="40" height="8" fill="#fca77b"/>
+            </g>
+          </g>
+          <g transform="translate(80,120)">
+            <rect x="0" y="110" width="680" height="150" rx="24" fill="url(#carBody)" stroke="#66bdf7"/>
+            <rect x="120" y="70" width="420" height="90" rx="16" fill="#e7f5ff" stroke="#66bdf7"/>
+            <circle cx="130" cy="280" r="46" fill="#0f172a"/>
+            <circle cx="570" cy="280" r="46" fill="#0f172a"/>
+            <g>
+              <circle cx="380" cy="112" r="28" fill="#ffd1c1"/>
+              <rect x="350" y="140" width="80" height="60" rx="18" fill="#7fc6ff"/>
+              <rect x="340" y="160" width="100" height="12" rx="6" fill="#7fc6ff"/>
+              <circle cx="470" cy="170" r="24" fill="#c7e7ff" stroke="#8dc9f5"/>
+            </g>
+            <g>
+              <circle cx="260" cy="110" r="26" fill="#ffccb3"/>
+              <rect x="230" y="136" width="70" height="60" rx="16" fill="#9ad4ff"/>
+              <rect x="292" y="156" width="70" height="14" rx="7" fill="#9ad4ff"/>
+              <rect x="360" y="152" width="60" height="14" rx="7" fill="#9ad4ff"/>
+              <rect x="300" y="150" width="120" height="12" rx="6" fill="#9ad4ff"/>
+              <circle cx="422" cy="156" r="8" fill="#ffccb3"/>
+            </g>
+          </g>
+          <g>
+            <rect x="520" y="40" width="300" height="80" rx="12" fill="#ffffff" stroke="#bae6fd"/>
+            <text x="540" y="80" font-family="system-ui" font-size="20" fill="#0369a1">ミラー→合図→目視、でいきましょう！</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 料金（カード右下はアイコン＆カード全体クリックでスクロール／プラン初期選択） -->
+  <section class="wrap" id="price">
+    <h2>料金プラン</h2>
+    <div class="pricing">
+      <div class="card price p1" data-plan="trial90" tabindex="0"><h3>お試しプラン（90分）</h3><div class="amount">9,900円（税込）</div><p class="tiny">運転感覚のリセットと現状診断／駐車 or 狭路の重点練習</p><a class="to-reserve" href="#reserve" aria-label="予約へ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8b5c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </a></div>
+      <div class="card price p2" data-plan="2h" tabindex="0"><h3>2時間コース（120分）</h3><div class="amount">15,000円（税込）</div><p class="tiny">狭路・駐車＋生活ルート／右折レーン・合流の基礎</p><a class="to-reserve" href="#reserve" aria-label="予約へ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8b5c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </a></div>
+      <div class="card price p3" data-plan="3h" tabindex="0"><h3>3時間コース（180分）</h3><div class="amount">19,800円（税込）</div><p class="tiny">車庫入れ→市街地→合流まで／ドラレコ振り返り可</p><a class="to-reserve" href="#reserve" aria-label="予約へ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8b5c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </a></div>
+      <div class="card price p4" data-plan="4h" tabindex="0"><h3>4時間コース（240分）</h3><div class="amount">26,400円（税込）</div><p class="tiny">基礎〜市街地をじっくり強化／目的地往復や高速も</p><a class="to-reserve" href="#reserve" aria-label="予約へ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8b5c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </a></div>
+      <div class="card price p5" data-plan="6h" tabindex="0"><h3>6時間コース（1日集中）</h3><div class="amount">36,500円（税込）</div><p class="tiny">3h＋休憩＋3hの集中／基礎〜市街地〜高速まで一通り</p><a class="to-reserve" href="#reserve" aria-label="予約へ">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8b5c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </a></div>
+    </div>
+    <p class="tiny">※高速教習は通行料など実費がかかります。※一部遠方は出張費が発生する場合があります。※土日祝・夜間（18:00以降）は+500円/日。</p>
+  </section>
+
+  <!-- 料金の下に「選ばれる理由」 -->
+  <section class="wrap" id="features">
+    <h2>選ばれる理由</h2>
+    <div class="reasons">
+      <div class="reason"><div aria-hidden class="pill" style="width:28px;height:28px;display:grid;place-items:center">🚗</div><div><strong>ご自宅まで無料で出張</strong><br><span class="tiny">玄関前や最寄りの広い道からスタート。移動の負担なし。</span></div></div>
+      <div class="reason"><div aria-hidden class="pill" style="width:28px;height:28px;display:grid;place-items:center">🅿️</div><div><strong>マイカー／レンタカー／カーシェアOK</strong><br><span class="tiny">実際に使う車・ルートで練習できるから実戦的。</span></div></div>
+      <div class="reason"><div aria-hidden class="pill" style="width:28px;height:28px;display:grid;place-items:center">👩‍🏫</div><div><strong>完全マンツーマンで安心</strong><br><span class="tiny">緊張をほぐす声かけと段階式レッスンで着実に。</span></div></div>
+      <div class="reason"><div aria-hidden class="pill" style="width:28px;height:28px;display:grid;place-items:center">🧭</div><div><strong>ご要望に合わせた教習プラン</strong><br><span class="tiny">駐車・高速教習・生活ルート確認など、自由な教習プラン。</span></div></div>
+    </div>
+  </section>
+
+  <!-- 予約カレンダー -->
+  <section class="wrap contact" id="reserve">
+    <h2>空き状況カレンダー（かんたん予約）</h2>
+    <div class="card" style="margin-bottom:16px; position:relative">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <button class="btn" id="prev-month">← 前の月</button>
+          <button class="btn" id="next-month">次の月 →</button>
+          <span id="ym-label" class="pill" style="margin-left:8px"></span>
+        </div>
+        <div id="admin-indicator" class="pill" style="display:none; background:#dcfce7; border:1px solid #bbf7d0; color:#065f46">管理モード</div>
+      </div>
+      <div id="calendar" style="margin-top:12px"></div>
+      <div class="tiny" style="margin-top:6px">凡例：<span class="pill">予約可</span> = 空きあり ／ <span class="pill" style="background:#fee2e2;border:1px solid #fecaca;color:#991b1b">満</span> = 予約不可</div>
+    </div>
+
+    <dialog id="reserve-dialog" style="border:none;border-radius:14px;padding:0;max-width:520px;box-shadow:0 10px 30px rgba(2,132,199,.2)">
+      <form id="reserve-form" method="dialog" novalidate style="padding:18px 18px 14px">
+        <h3 style="margin:0 0 10px">予約内容</h3>
+        <div id="reserve-day" class="tiny" style="margin-bottom:10px;color:#475569"></div>
+        <!-- プランを先頭に配置 -->
+        <label>プラン
+          <select name="plan">
+            <option value="trial90">お試しプラン（90分）9,900円</option>
+            <option value="2h">2時間コース（120分）15,000円</option>
+            <option value="3h">3時間コース（180分）19,800円</option>
+            <option value="4h">4時間コース（240分）26,400円</option>
+            <option value="6h">6時間コース（1日集中）36,500円</option>
+          </select>
+        </label>
+        <label>お名前<input name="name"></label>
+        <label>電話番号<input name="tel"></label>
+        <label>住所<input name="address"></label>
+        <label>使用する車種<input name="vehicle" placeholder="例）トヨタ アクア"></label>
+        <label>車の種類
+          <select name="car_type">
+            <option value="mycar">自家用車</option>
+            <option value="rental">レンタカー／カーシェア</option>
+          </select>
+        </label>
+        <label>ご要望・備考欄<textarea name="note" rows="3" style="resize:none;min-height:96px;overflow:hidden" placeholder="例：行きたい場所や、駐車をメインで練習したい など"></textarea></label>
+        <div class="cta" style="margin-top:12px">
+          <button type="button" class="btn btn-primary" data-action="confirm">この内容で予約</button>
+          <button type="button" class="btn btn-ghost" id="cancel-dialog">キャンセル</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+    (function(){
+      // ===== 設定 =====
+      const STORAGE_STATE = 'pds_calendar_state_v2'; // { 'YYYY-MM': { 'DD': {status:'open|booked|closed', resv?:{...}} } }
+      const ADMIN_PIN = '2468'; // Alt+Shift+A でPIN入力 → 管理モードON、Alt+Shift+XでOFF
+      const SMS_WEBHOOK = ''; // 予約完了時にPOSTするWebhook URL（未設定ならSMSアプリ起動にフォールバック）
+      const OWNER_TEL = '08025545983';
+
+      const calEl = document.getElementById('calendar');
+      const ymLabel = document.getElementById('ym-label');
+      const prevBtn = document.getElementById('prev-month');
+      const nextBtn = document.getElementById('next-month');
+      const adminBadge = document.getElementById('admin-indicator');
+      const dlg = document.getElementById('reserve-dialog');
+      const form = document.getElementById('reserve-form');
+      const dayInfo = document.getElementById('reserve-day');
+      const cancelBtn = document.getElementById('cancel-dialog');
+
+      // ===== テキストエリアの自動伸長 =====
+      function autoGrow(el){ if(!el) return; el.style.height='auto'; const h = Math.min(260, el.scrollHeight); el.style.height = h + 'px'; }
+      function bindAutoGrow(){
+        const ta = form?.querySelector('textarea[name="note"]');
+        if(ta){ autoGrow(ta); ta.addEventListener('input', ()=>autoGrow(ta)); }
+      }
+
+      let view = new Date(); view.setDate(1);
+      let admin = localStorage.getItem('pds_admin')==='1';
+      let chosenPlan = localStorage.getItem('pds_chosen_plan') || '';
+
+      function pad(n){ return String(n).padStart(2,'0'); }
+      function yymm(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1); }
+      function load(){ try{ return JSON.parse(localStorage.getItem(STORAGE_STATE)||'{}'); }catch(e){ return {}; } }
+      function save(state){ localStorage.setItem(STORAGE_STATE, JSON.stringify(state)); }
+      function ensureMonth(state, ym){ if(!state[ym]) state[ym] = {}; return state; }
+      function isPast(y,m,d){ const now=new Date(); const dt=new Date(y, m-1, d, 23,59,59); return dt.getTime() < now.getTime(); }
+
+      function setAdmin(v){ admin = v; localStorage.setItem('pds_admin', v?'1':'0'); adminBadge.style.display = v? 'inline-block':'none'; }
+      setAdmin(admin);
+
+      // 隠しコマンド：Alt+Shift+A でON（PIN）、Alt+Shift+X でOFF
+      document.addEventListener('keydown', (e)=>{
+        if(!(e.altKey && e.shiftKey)) return;
+        if(e.key==='A' || e.key==='a'){
+          const pin = prompt('管理者PINを入力');
+          if(pin===ADMIN_PIN){ setAdmin(true); alert('管理モードをONにしました'); }
+          else if(pin!==null){ alert('PINが違います'); }
+        }
+        if(e.key==='X' || e.key==='x'){
+          setAdmin(false); alert('管理モードをOFFにしました');
+        }
+      });
+
+      function render(){
+        const y = view.getFullYear(); const m = view.getMonth()+1; const ym = y+'-'+pad(m);
+        ymLabel.textContent = y+'年'+m+'月';
+        const state = load(); ensureMonth(state, ym);
+
+        const first = new Date(y, m-1, 1);
+        const last = new Date(y, m, 0).getDate();
+        const startWeek = (first.getDay()+6)%7; // 月曜起点
+        let html = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">';
+        const heads = ['月','火','水','木','金','土','日'];
+        for(const h of heads){ html += '<div class="tiny" style="text-align:center;color:#64748b">'+h+'</div>'; }
+        for(let i=0;i<startWeek;i++) html += '<div></div>';
+        for(let d=1; d<=last; d++){
+          const key = pad(d);
+          const cell = state[ym][key] || {status:'open'};
+          const past = isPast(y,m,d);
+          const status = past? 'booked' : cell.status; // 過去日は「満」扱い
+          const isTaken = status !== 'open';
+          const label = isTaken ? '満' : '予約可';
+          const bg = isTaken ? '#fee2e2' : '#ecfeff';
+          const bd = isTaken ? '#fecaca' : '#bae6fd';
+          const fg = isTaken ? '#991b1b' : '#0369a1';
+          html += `
+            <button class="card" data-d="${key}" style="padding:10px;min-height:84px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;border:1px solid ${bd};background:${bg};">
+              <div style="font-weight:800">${d}</div>
+              <div class="tiny" style="color:${fg}">${label}</div>
+            </button>`;
+        }
+        html += '</div>';
+        calEl.innerHTML = html;
+
+        calEl.querySelectorAll('button[data-d]').forEach(btn=>{
+          btn.addEventListener('click', ()=>{
+            const d = btn.getAttribute('data-d');
+            onDayClick(y,m,d);
+          });
+        });
+      }
+
+      function onDayClick(y,m,dd){
+        const ym = y+'-'+pad(m);
+        const state = load(); ensureMonth(state, ym);
+        const cell = state[ym][dd] || {status:'open'};
+        if(admin){
+          // 管理者：open <-> closed 切替（表示は closed=満）
+          if(cell.status==='booked') return; // 予約済の解除は別UIで
+          cell.status = (cell.status==='open')? 'closed' : 'open';
+          state[ym][dd] = cell; save(state); render(); return;
+        }
+        if(cell.status!=='open'){ return; }
+        // 予約ダイアログ
+        dayInfo.textContent = y+'年'+m+'月'+Number(dd)+'日';
+        form.dataset.ym = ym; form.dataset.dd = dd;
+        bindAutoGrow();
+        // プラン初期選択
+        const sel = form.querySelector('select[name="plan"]');
+        if(chosenPlan){ sel.value = chosenPlan; }
+        dlg.showModal();
+      }
+
+      async function sendSMSAuto(msg){
+        if(!SMS_WEBHOOK){ // Webhook未設定→SMSアプリを開く
+          const sms = `sms:${OWNER_TEL}?&body=${encodeURIComponent(msg)}`;
+          window.location.href = sms; return;
+        }
+        try{
+          await fetch(SMS_WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({to: OWNER_TEL, message: msg})});
+        }catch(e){ console.error(e); }
+      }
+
+      // ===== 予約フォーム =====
+      const confirmBtn = form?.querySelector('button[data-action="confirm"]');
+      confirmBtn?.addEventListener('click', async ()=>{
+        const fd = new FormData(form);
+        const name = (fd.get('name')||'').trim();
+        const tel  = (fd.get('tel')||'').trim();
+        const address = (fd.get('address')||'').trim();
+        const vehicle = (fd.get('vehicle')||'').trim();
+        const carType = fd.get('car_type');
+        const plan = fd.get('plan');
+        const planText = form.querySelector('select[name="plan"] option:checked')?.textContent || '';
+        const note = (fd.get('note')||'').trim();
+        const ym   = form.dataset.ym; const dd = form.dataset.dd;
+        if(!name || !tel || !ym || !dd){ alert('お名前と電話番号を入力してください'); return; }
+        const state = load();
+        const cell = (state[ym] && state[ym][dd]) || {status:'open'};
+        if(cell.status!=='open'){ dlg.close('cancel'); return; }
+        cell.status='booked';
+        cell.resv = {name, tel, address, vehicle, carType, plan, note, at:new Date().toISOString()};
+        ensureMonth(state, ym); state[ym][dd]=cell; save(state);
+        dlg.close('confirm'); render();
+
+        const msg = `[予約通知]\n氏名:${name}\nTEL:${tel}\n住所:${address}\n車の種類:${carType}\n車種:${vehicle}\nプラン:${planText}\n日付:${ym}-${dd}\n備考:${note}`;
+        await sendSMSAuto(msg);
+        alert('予約を受け付けました。通知を送信しました。');
+      });
+
+      // Cancel は常に即時クローズ（バリデーション無視）
+      cancelBtn?.addEventListener('click', ()=>{ dlg.close('cancel'); });
+
+      // ===== 料金カードをクリックで予約セクションへスクロール + プラン選択 =====
+      document.querySelectorAll('.price').forEach(card=>{
+        const plan = card.getAttribute('data-plan');
+        // カード全体クリック
+        card.addEventListener('click', (e)=>{
+          const a = e.target.closest('a.to-reserve');
+          chosenPlan = plan || '';
+          localStorage.setItem('pds_chosen_plan', chosenPlan);
+          if(a){ return; } // a自体はhrefの既定動作でスクロール
+          document.querySelector('#reserve')?.scrollIntoView({behavior:'smooth'});
+        });
+        // キーボード対応（Enter/Space）
+        card.addEventListener('keydown', (e)=>{
+          if(e.key==='Enter' || e.key===' '){
+            e.preventDefault();
+            chosenPlan = plan || '';
+            localStorage.setItem('pds_chosen_plan', chosenPlan);
+            document.querySelector('#reserve')?.scrollIntoView({behavior:'smooth'});
+          }
+        });
+      });
+
+      prevBtn.addEventListener('click', ()=>{ view.setMonth(view.getMonth()-1); render(); });
+      nextBtn.addEventListener('click', ()=>{ view.setMonth(view.getMonth()+1); render(); });
+
+      render();
+    })();
+    </script>
+  </section>
+
+  <!-- 出張エリア（カレンダーの下） -->
+  <section class="wrap" id="area">
+    <h2>出張エリア</h2>
+    <div class="card"><p>東京・埼玉・千葉・神奈川・茨城・群馬</p></div>
+  </section>
+
+  <section class="wrap" id="voices">
+    <h2>お客様の声</h2>
+    <div class="card">
+      <p>受講者さまの体験談をまとめました（年代・性別・ブランク年数・地域別に掲載）。</p>
+      <div class="cta"><a class="btn" href="voices.html" target="_blank" rel="noopener">お客様の声をもっと見る（20件）</a></div>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <h2>よくある質問</h2>
+    <details><summary>どんな内容でも柔軟にリクエストできますか？</summary><p>はい。駐車・車庫入れ、狭い道の走行、合流・車線変更、高速教習、目的地までの往復練習など、ご要望に合わせて自由に組み立てます。</p></details>
+    <details><summary>対応エリアと出張費は？</summary><p>東京・埼玉・千葉・神奈川・茨城・群馬が基本エリアです。中心部から遠方の場合は出張費をお願いすることがあります。事前にご案内します。</p></details>
+    <details><summary>支払い方法は？</summary><p>当日現金、各種QR（例：PayPay）に対応予定です。領収書の発行も可能です。</p></details>
+    <details><summary>AT/MTのどちらでも受講できますか？</summary><p>ATは対応、MTは要相談です。補助装置や車種により安全確保の観点でお断りする場合があります。</p></details>
+    <details><summary>レンタカーやカーシェアでも大丈夫？</summary><p>大丈夫です。予約・手配のアドバイスもいたします（料金や保険料などの実費は受講者さま負担）。</p></details>
+    <details><summary>補助ブレーキや保険は？</summary><p>インストラクター車には補助ブレーキを用意します。マイカー使用時は自動車保険の適用範囲をご確認ください。</p></details>
+    <details><summary>同乗者は乗れますか？子連れは？</summary><p>安全確保のため基本は受講者さまのみですが、同乗希望は事前にご相談ください。チャイルドシート着用など安全条件を満たす場合に限り同乗可とします。</p></details>
+    <details><summary>雨天・荒天時の対応は？</summary><p>雨天は原則実施、台風や大雪など危険が予想される場合は日程変更します。無理のないスケジュールをご提案します。</p></details>
+    <details><summary>キャンセルや日程変更は？</summary><p>前日まで無料、当日50%を目安としています（体調不良・荒天は柔軟に対応）。詳細はご予約時にご案内します。</p></details>
+    <details><summary>法人研修や英語での対応は？</summary><p>法人向けの安全運転研修、英語でのレッスンもご相談ください。</p></details>
+  </section>
+
+  <footer>
+    <small>© わくわくペーパードライバースクール</small>
+  </footer>
+</body>
+</html>
